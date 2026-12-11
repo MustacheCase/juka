@@ -1,0 +1,20 @@
+name: CI guard
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fail if this pull request weakens CI
+        uses: mustachecase/zanadir-action@2cc2be8f0565dd5101fe54652398ad4005eff8ec # v1.45
+        with:
+          dir: .
+          compare: ${{ github.event.pull_request.base.sha }}

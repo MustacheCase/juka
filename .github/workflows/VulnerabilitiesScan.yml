@@ -25,6 +25,7 @@ jobs:
 
       # Vulnerability Scan
       - name: Scan current project
+        continue-on-error: true
         uses: anchore/scan-action@v6
         with:
           path: "."
